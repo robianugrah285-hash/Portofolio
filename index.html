@@ -1,0 +1,283 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Portofolio Robi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sticky nav, two-column hero (identity + live terminal), stacked sections over a network-topology canvas */
+:root{--bg:#f3f6fa;--panel:#ffffff;--fg:#101a2b;--muted:#53627a;--line:#d5deea;--accent:#1d5fd6;--on-accent:#ffffff;--ok:#12805c;
+--fd:"Space Grotesk",system-ui,sans-serif;--fb:"Inter",system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a111f;--panel:#111b2e;--fg:#e6edf8;--muted:#94a5c2;--line:#22314d;--accent:#69a5ff;--on-accent:#07101f;--ok:#4fd6a4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a111f;--panel:#111b2e;--fg:#e6edf8;--muted:#94a5c2;--line:#22314d;--accent:#69a5ff;--on-accent:#07101f;--ok:#4fd6a4;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--fg);font:15px/1.65 var(--fb)}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-block:10px}
+nav .brand{font:600 14px var(--fm);margin-right:auto;color:var(--fg);text-decoration:none}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover,nav a.on{color:var(--accent)}
+main{position:relative;z-index:1}
+section{padding-block:44px}
+h1,h2,h3{font-family:var(--fd);line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.02em}
+h2{font-size:28px;margin-bottom:20px}
+h3{font-size:18px}
+p{margin:0}
+.muted{color:var(--muted)}
+.mono{font-family:var(--fm);font-size:12.5px}
+.note{border:1px dashed var(--accent);background:var(--panel);padding:9px 13px;border-radius:6px;font-size:13.5px;margin-top:18px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
+.hero>*{min-width:0}
+.status{display:flex;align-items:center;gap:8px;color:var(--ok);margin-bottom:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+#typed{font:600 18px var(--fm);color:var(--accent);min-height:1.7em;margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+button,.btn{font:500 14px var(--fb);cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:8px 15px;border-radius:6px;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--accent)}
+.primary,button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.term-bar{padding:8px 13px;border-bottom:1px solid var(--line);color:var(--muted)}
+#out{height:230px;overflow:auto;padding:12px 13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.term-in{display:flex;gap:8px;padding:9px 13px;border-top:1px solid var(--line);align-items:center}
+.term-in input{flex:1;min-width:0;background:none;border:0;color:var(--fg);font:13px var(--fm)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:34px}
+.stats div{padding:16px;border-left:1px solid var(--line)}
+.stats div:first-child{border:0}
+.stats b{display:block;font:700 30px var(--fd);font-variant-numeric:tabular-nums}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:32px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+dt{color:var(--muted)}dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px;margin-top:18px}
+.skill{padding:13px 15px}
+.skill .top{display:flex;justify-content:space-between;gap:10px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);animation:grow .8s ease-out}
+@keyframes grow{from{width:0}}
+.card{padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:left}
+.card .btn,.card button{margin-top:auto}
+.tag{font:12px var(--fm);border:1px solid var(--line);border-radius:4px;padding:1px 7px;color:var(--muted)}
+.row.tags{gap:6px}
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 26px 22px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.timeline ul{margin:6px 0 0;padding-left:18px}
+form{display:grid;gap:10px}
+form input,form textarea{width:100%;font:14px var(--fb);padding:9px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+dialog{max-width:min(560px,calc(100% - 32px));border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);padding:22px}
+dialog::backdrop{background:rgba(5,10,20,.6)}
+dialog p,dialog .row{margin-top:12px}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding-block:20px}
+@media (max-width:760px){.hero,.about{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(3){border:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<canvas id="net" aria-hidden="true"></canvas>
+<header><nav class="wrap" aria-label="Utama">
+ <a class="brand" href="#beranda" id="brand"></a>
+ <a href="#tentang">Tentang</a><a href="#keahlian">Keahlian</a><a href="#proyek">Proyek</a><a href="#pengalaman">Pengalaman</a><a href="#kontak">Kontak</a>
+ <button id="theme" type="button">Ganti tema</button>
+</nav></header>
+
+<main class="wrap">
+<div class="note" id="note">Semua nama, angka, dan riwayat di halaman ini adalah <b>contoh</b>. Ganti dengan data asli sebelum dibagikan.</div>
+<section id="beranda">
+ <div class="hero">
+  <div>
+   <p class="status mono"><span class="dot"></span><span id="avail"></span></p>
+   <h1 id="name"></h1>
+   <p id="typed" aria-live="off"></p>
+   <p class="muted" id="tagline"></p>
+   <div class="row" style="margin-top:20px"><a class="btn primary" href="#proyek">Lihat proyek</a><a class="btn" href="#kontak">Hubungi saya</a></div>
+  </div>
+  <div class="panel mono">
+   <div class="term-bar">terminal: ketik <b>help</b></div>
+   <div id="out" aria-live="polite"></div>
+   <form class="term-in" id="term" style="display:flex"><span>$</span><input id="cmd" aria-label="Perintah terminal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help"></form>
+  </div>
+ </div>
+ <div class="panel stats" id="stats"></div>
+</section>
+
+<section id="tentang"><h2>Tentang saya</h2><div class="about">
+ <div id="bio"></div><dl class="panel" style="padding:18px" id="facts"></dl>
+</div></section>
+
+<section id="keahlian"><h2>Keahlian teknis</h2><div class="row" id="sf"></div><div class="grid" id="skills"></div></section>
+
+<section id="proyek"><h2>Proyek</h2><div class="row" id="pf"></div><div class="grid" id="projects"></div></section>
+
+<section id="pengalaman"><h2>Pengalaman kerja</h2><ol class="timeline" id="jobs"></ol>
+ <h2 style="margin-top:28px">Pendidikan dan sertifikasi</h2><div class="grid" id="edu"></div></section>
+
+<section id="kontak"><h2>Kontak</h2><div class="about">
+ <form id="msg">
+  <input id="m-name" required placeholder="Nama Anda" aria-label="Robi Anugrah">
+  <input id="m-mail" type="email" required placeholder="Email Anda" aria-label="robianugrah285@gmail.com">
+  <textarea id="m-body" rows="5" required placeholder="Pesan" aria-label="Pesan"></textarea>
+  <div><button class="primary">Salin pesan</button></div>
+  <p class="muted" id="m-status" role="status">Pesan disalin ke clipboard, lalu tempel ke email Anda ke alamat di samping.</p>
+ </form>
+ <dl id="contacts"></dl>
+</div></section>
+</main>
+<footer><div class="wrap muted mono" id="foot"></div></footer>
+<dialog id="dlg"><div id="dlg-body"></div><div class="row"><button type="button" id="dlg-x">Tutup</button></div></dialog>
+
+<script>
+/* ====== UBAH DATA ANDA DI SINI ====== */
+const DATA = {
+ contoh: true, // ubah ke false setelah data asli diisi
+ nama: "Robi Anugrah",
+ status: "Terbuka untuk peluang kerja",
+ peran: ["Full-Stack Developer","DevOps Engineer","Network Administrator"],
+ tagline: "Membangun aplikasi web dan infrastruktur yang stabil, aman, dan mudah dirawat.",
+ bio: ["Saya profesional IT dengan pengalaman di pengembangan web, pengelolaan server, dan jaringan.",
+       "Saya terbiasa menangani proyek dari analisis kebutuhan, perancangan, implementasi, sampai pemeliharaan, serta menulis dokumentasi yang bisa dipakai tim."],
+ info: {Lokasi:"Jakarta, Indonesia",Pendidikan:"S1 Teknik Informatika",Bahasa:"Indonesia, Inggris",Minat:"Cloud, otomasi, keamanan"},
+ statistik: [["5+","tahun pengalaman"],["20+","proyek selesai"],["99,9%","uptime server dikelola"],["4","sertifikasi"]],
+ // [nama, kategori, tingkat 0-100]
+ keahlian: [["HTML, CSS, JavaScript","Frontend",90],["React","Frontend",80],["Node.js","Backend",85],["PHP / Laravel","Backend",80],["Python","Backend",75]],
+ proyek: [
+  {judul:"Sistem Inventaris Gudang",kategori:"Web",ringkas:"Pencatatan stok real-time dengan pemindaian barcode.",detail:"Masalah: stok dicatat manual dan sering selisih. Solusi: aplikasi web dengan barcode dan laporan otomatis. Hasil contoh: waktu stock opname turun 60%.",tek:["Laravel","MySQL","JavaScript"],link:""},
+  {judul:"Aplikasi Kasir (POS)",kategori:"Web",ringkas:"Kasir untuk UMKM dengan laporan penjualan harian.",detail:"Antarmuka cepat untuk transaksi, manajemen produk, dan ekspor laporan.",tek:["React","Node.js","PostgreSQL"],link:""}],
+ pengalaman: [
+  {posisi:"Senior IT Developer",tempat:"PT Contoh Teknologi",periode:"2023 sampai sekarang",poin:["Memimpin pengembangan aplikasi internal","Mengelola deployment dan server produksi"]},
+  {posisi:"Web Developer",tempat:"CV Contoh Digital",periode:"2021 sampai 2023",poin:["Membangun situs dan sistem informasi klien","Mengoptimalkan query dan kecepatan halaman"]},
+  {posisi:"IT Support",tempat:"PT Contoh Sejahtera",periode:"2020 sampai 2021",poin:["Menangani perangkat dan jaringan kantor","Menyusun panduan pengguna"]}],
+ pendidikan: [["S1 Teknik Informatika","Universitas Contoh, 2016 sampai 2020"],["MikroTik MTCNA","Sertifikasi contoh, 2021"],["AWS Cloud Practitioner","Sertifikasi contoh, 2023"],["Cisco CCNA","Sertifikasi contoh, 2024"]],
+ kontak: {Email:"robianugrah285@gmail.com",Telepon:"+62 81223004572",GitHub:"github.com/robianugrah285-hash",LinkedIn:"linkedin.com/in/robianugrah"}
+};
+/* ====== AKHIR DATA ====== */
+
+const $ = s => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const tags = a => el("div", {className:"row tags"}, ...a.map(t => el("span", {className:"tag", textContent:t})));
+const pairs = (box, o) => Object.entries(o).forEach(([k,v]) => box.append(el("dt",{textContent:k}), el("dd",{textContent:v})));
+
+$("#note").hidden = !DATA.contoh;
+$("#brand").textContent = "~/" + DATA.nama.toLowerCase().replace(/\s+/g,"-");
+$("#name").textContent = DATA.nama;
+$("#avail").textContent = DATA.status;
+$("#tagline").textContent = DATA.tagline;
+DATA.bio.forEach(t => $("#bio").append(el("p",{textContent:t,style:"margin-bottom:12px"})));
+pairs($("#facts"), DATA.info); pairs($("#contacts"), DATA.kontak);
+DATA.statistik.forEach(([n,l]) => $("#stats").append(el("div",{},el("b",{textContent:n}),el("span",{className:"muted",textContent:l}))));
+DATA.pengalaman.forEach(j => $("#jobs").append(el("li",{},
+  el("span",{className:"mono muted",textContent:j.periode}), el("h3",{textContent:j.posisi}), el("p",{className:"muted",textContent:j.tempat}),
+  el("ul",{},...j.poin.map(p=>el("li",{textContent:p,className:"plain"}))))));
+document.head.append(el("style",{textContent:".timeline li.plain{padding:0}.timeline li.plain::before{content:none}"}));
+DATA.pendidikan.forEach(([a,b]) => $("#edu").append(el("div",{className:"panel card"},el("h3",{textContent:a}),el("p",{className:"muted",textContent:b}))));
+$("#foot").textContent = "© " + new Date().getFullYear() + " " + DATA.nama;
+
+function filters(box, cats, draw){
+  ["Semua",...new Set(cats)].forEach((c,i) => {
+    const b = el("button",{type:"button",textContent:c}); b.setAttribute("aria-pressed", i===0);
+    b.onclick = () => { box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); draw(c); };
+    box.append(b);
+  });
+  draw("Semua");
+}
+filters($("#sf"), DATA.keahlian.map(k=>k[1]), c => $("#skills").replaceChildren(...DATA.keahlian.filter(k=>c==="Semua"||k[1]===c).map(([n,,v]) =>
+  el("div",{className:"panel skill"}, el("div",{className:"top"},el("span",{textContent:n}),el("span",{className:"mono muted",textContent:v+"%"})),
+    el("div",{className:"bar"},el("i",{style:"width:"+v+"%"}))))));
+filters($("#pf"), DATA.proyek.map(p=>p.kategori), c => $("#projects").replaceChildren(...DATA.proyek.filter(p=>c==="Semua"||p.kategori===c).map(p => {
+  const b = el("button",{type:"button",textContent:"Lihat detail"}); b.onclick = () => open_(p);
+  return el("article",{className:"panel card"}, el("span",{className:"mono muted",textContent:p.kategori}), el("h3",{textContent:p.judul}), el("p",{className:"muted",textContent:p.ringkas}), tags(p.tek), b);
+})));
+function open_(p){
+  const body = $("#dlg-body");
+  body.replaceChildren(el("h3",{textContent:p.judul}), el("p",{textContent:p.detail}), tags(p.tek));
+  if (/^https?:\/\//.test(p.link)) body.append(el("p",{},el("a",{href:p.link,target:"_blank",rel:"noopener",textContent:p.link,style:"color:var(--accent)"})));
+  $("#dlg").showModal();
+}
+$("#dlg-x").onclick = () => $("#dlg").close();
+
+/* terminal */
+const out = $("#out");
+const print = t => { out.append(t + "\n"); out.scrollTop = out.scrollHeight; };
+const go = id => document.getElementById(id).scrollIntoView();
+const CMD = {
+  help: () => "Perintah: whoami, skills, projects, experience, contact, theme, clear",
+  whoami: () => DATA.nama + " | " + DATA.peran.join(", "),
+  skills: () => DATA.keahlian.map(k=>"- "+k[0]).join("\n"),
+  projects: () => DATA.proyek.map(p=>"- "+p.judul).join("\n"),
+  experience: () => DATA.pengalaman.map(j=>j.periode+": "+j.posisi).join("\n"),
+  contact: () => { go("kontak"); return Object.entries(DATA.kontak).map(([k,v])=>k+": "+v).join("\n"); },
+  theme: () => { toggle(); return "Tema diganti."; }
+};
+print("$ whoami\n" + CMD.whoami() + "\n$ help\n" + CMD.help());
+$("#term").onsubmit = e => {
+  e.preventDefault(); const c = $("#cmd").value.trim().toLowerCase(); $("#cmd").value = "";
+  if (!c) return; if (c === "clear") { out.textContent = ""; return; }
+  print("$ " + c); print(Object.hasOwn(CMD,c) ? CMD[c]() : "Perintah tidak dikenal. Ketik help.");
+};
+
+/* contact */
+$("#msg").onsubmit = async e => {
+  e.preventDefault();
+  const text = "Kepada: " + DATA.kontak.Email + "\nDari: " + $("#m-name").value + " <" + $("#m-mail").value + ">\n\n" + $("#m-body").value;
+  try { await navigator.clipboard.writeText(text); $("#m-status").textContent = "Tersalin. Tempel di email Anda lalu kirim."; }
+  catch { $("#m-body").value = text; $("#m-body").select(); $("#m-status").textContent = "Tidak bisa menyalin otomatis. Teks sudah dipilih, salin manual."; }
+};
+
+/* theme */
+const root = document.documentElement;
+const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+function toggle(){ root.dataset.theme = isDark() ? "light" : "dark"; try{localStorage.setItem("t",root.dataset.theme)}catch{} }
+$("#theme").onclick = toggle;
+try { const t = localStorage.getItem("t"); if (t) root.dataset.theme = t; } catch {}
+
+/* typing */
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let r = 0, n = DATA.peran[0].length, del = true;
+$("#typed").textContent = DATA.peran[0];
+function type(){
+  const w = DATA.peran[r]; n += del ? -1 : 1;
+  $("#typed").textContent = w.slice(0,n) + "_";
+  let wait = del ? 35 : 75;
+  if (del && n === 0) { del = false; r = (r+1) % DATA.peran.length; }
+  else if (!del && n === w.length) { del = true; wait = 1800; }
+  setTimeout(type, wait);
+}
+if (!still) setTimeout(type, 1800);
+
+/* active nav */
+const links = [...document.querySelectorAll("nav a:not(.brand)")];
+addEventListener("scroll", () => {
+  let cur = "";
+  document.querySelectorAll("section").forEach(s => { if (s.getBoundingClientRect().top < 140) cur = "#" + s.id; });
+  links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === cur));
+}, {passive:true});
+
+/* network background */
+const cv = $("#net"), cx = cv.getContext("2d");
+let W, H, nodes = [], mouse = {x:-999,y:-999};
+function size(){
+  const d = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W*d; cv.height = H*d; cx.setTransform(d,0,0,d,0,0);
+  nodes = Array.from({length: Math.min(70, Math.round(W*H/17000))}, () => ({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35}));
+}
+function frame(){
+  cx.clearRect(0,0,W,H);
+  const col = getComputedStyle(root).getPropertyValue("--accent");
+  cx.strokeStyle = cx.fillStyle = col;
+  nodes.forEach((a,i) => {
+    if (!still) { a.x += a.vx; a.y += a.vy; if (a.x<0||a.x>W) a.vx*=-1; if (a.y<0||a.y>H) a.vy*=-1; }
+    cx.globalAlpha = .45; cx.fillRect(a.x-2,a.y-2,4,4);
+    for (const b of [...nodes.slice(i+1), mouse]) {
+      const d = Math.hypot(a.x-b.x, a.y-b.y);
+      if (d < 130) { cx.globalAlpha = (1-d/130)*.35; cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x,b.y); cx.stroke(); }
+    }
+  });
+  if (!still) requestAnimationFrame(frame);
+}
+addEventListener("resize", () => { size(); if (still) frame(); });
+addEventListener("pointermove", e => mouse = {x:e.clientX, y:e.clientY});
+size(); frame();
+</script>
+
+</body></html>
